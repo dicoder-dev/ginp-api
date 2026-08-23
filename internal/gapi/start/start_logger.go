@@ -10,17 +10,16 @@ import (
 )
 
 func startGinLogger() {
-	// 创建日志文件目录
-	logDir := "logs/"
-	err := os.MkdirAll(logDir, os.ModePerm)
-	if err != nil {
+	// 按日期建立子目录(基于进程 cwd,相对路径稳定)
+	// 日志文件名固定为 app.log,便于按天归档
+	logDir := "logs/" + time.Now().Format("2006-01-02") + "/"
+	if err := os.MkdirAll(logDir, os.ModePerm); err != nil {
 		log.Fatalf("Failed to create log directory: %v", err)
 	}
 
-	// 设置日志文件名为当前日期
-	logFile := logDir + time.Now().Format("2006-01-02") + ".log"
+	logFile := logDir + "app.log"
 
-	// 创建日志文件，追加模式写入
+	// 创建日志文件,追加模式写入
 	f, _ := os.OpenFile(logFile, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
 
 	// 设置日志输出到文件

@@ -15,6 +15,12 @@ func Register(r *gin.Engine) {
 	//请求日志记录
 	r.Use(ginp.LoggingMiddleware())
 
+	//全量访问日志(request.csv / error_request.csv / stats)
+	//user_id 兜底从 Authorization Bearer token 解析;若上游有 authjwt 中间件
+	//(放在 LoggingMiddleware 之后,AccessLogMiddleware 之前),c.Get("jwt_user")
+	//会被优先使用。
+	r.Use(ginp.AccessLogMiddleware())
+
 	//登录鉴权检验
 	// r.Use(ginp.RegisterHandler(AuthorizationCheck))
 
