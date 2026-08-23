@@ -22,25 +22,47 @@ func InitDb(dbType string) {
 }
 
 func initMysql() {
+	mc := configs.Db.Mysql
 	mysql.InitDb(
-		configs.Db.Mysql.Ip,
-		configs.Db.Mysql.Port,
-		configs.Db.Mysql.User,
-		configs.Db.Mysql.Db,
-		configs.Db.Mysql.Pwd,
+		mc.Ip,
+		mc.Port,
+		mc.User,
+		mc.Db,
+		mc.Pwd,
+		mysql.PoolConfig{
+			MaxOpenConns:    mc.MaxOpenConns,
+			MaxIdleConns:    mc.MaxIdleConns,
+			ConnMaxLifetime: mc.ConnMaxLifetime,
+			ConnMaxIdleTime: mc.ConnMaxIdleTime,
+		},
 	)
 }
 
 func initPgsql() {
+	pc := configs.Db.Pgsql
 	pgsql.InitDb(
-		configs.Db.Pgsql.Ip,
-		configs.Db.Pgsql.Port,
-		configs.Db.Pgsql.User,
-		configs.Db.Pgsql.Db,
-		configs.Db.Pgsql.Pwd,
+		pc.Ip,
+		pc.Port,
+		pc.User,
+		pc.Db,
+		pc.Pwd,
+		pc.SSLMode,
+		pc.ConnectTimeout,
+		pgsql.PoolConfig{
+			MaxOpenConns:    pc.MaxOpenConns,
+			MaxIdleConns:    pc.MaxIdleConns,
+			ConnMaxLifetime: pc.ConnMaxLifetime,
+			ConnMaxIdleTime: pc.ConnMaxIdleTime,
+		},
 	)
 }
 
 func initSqlite() {
-	sqlite.InitdDb(configs.Db.Sqlite.DbPath)
+	sc := configs.Db.Sqlite
+	sqlite.InitdDb(sc.DbPath, sqlite.PoolConfig{
+		MaxOpenConns:    sc.MaxOpenConns,
+		MaxIdleConns:    sc.MaxIdleConns,
+		ConnMaxLifetime: sc.ConnMaxLifetime,
+		ConnMaxIdleTime: sc.ConnMaxIdleTime,
+	})
 }

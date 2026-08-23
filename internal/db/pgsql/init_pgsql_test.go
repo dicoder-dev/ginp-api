@@ -6,9 +6,10 @@ import (
 	"testing"
 )
 
-//测试连接
+//测试连接(需要本地有 Postgres,默认 skip)
 func TestConnect(t *testing.T) {
-	InitDb("127.0.0.1", "5432", "root", "db_pg", "123456")
+	t.Skip("需要本地 Postgres,跳过自动跑")
+	InitDb("127.0.0.1", "5432", "root", "db_pg", "123456", "disable", 10, PoolConfig{})
 }
 
 // TestDSNGeneration 测试DSN生成逻辑
