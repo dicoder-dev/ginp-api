@@ -4,3 +4,6 @@
 cmd/gapi/__debug_bin*
 .claude
 CLAUDE.md
+
+# 运行代码生成器测试时，configs 包的 init 会在包目录自动生成的本地配置
+/cmd/gencode/swagen/configs.yaml

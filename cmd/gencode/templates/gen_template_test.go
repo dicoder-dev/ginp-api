@@ -3,11 +3,17 @@ package templates
 import (
 	"ginp-api/pkg/gencode/gen"
 	"ginp-api/pkg/gencode/genfunc"
+	"os"
 	"testing"
 )
 
 // 快速将现有的文件做成模板文件
 func TestReplace(t *testing.T) {
+	// 该测试会触碰实体/控制器等生成路径，默认跳过，避免 go test ./... 污染工作区
+	// 需要执行时：RUN_GENCODE_TESTS=1 go test ./cmd/gencode/templates/ -run TestReplace -v
+	if os.Getenv("RUN_GENCODE_TESTS") == "" {
+		t.Skip("模板生成测试默认跳过；如需执行请设置 RUN_GENCODE_TESTS=1")
+	}
 
 	demoEntityLineName := "demo_table"
 	demoEntityBigName := "DemoTable"

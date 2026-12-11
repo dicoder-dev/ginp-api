@@ -8,6 +8,7 @@ package swagen
 import (
 	"fmt"
 	"ginp-api/internal/gapi/router"
+	"os"
 	"testing"
 )
 
@@ -23,6 +24,12 @@ func TestTypeParse(t *testing.T) {
 }
 
 func TestGenSwagger(t *testing.T) {
+	// 该测试会在包目录下生成 static/docs/swagger.yaml，默认跳过，避免污染工作区
+	// 需要执行时：RUN_GENCODE_TESTS=1 go test ./cmd/gencode/swagen/ -run TestGenSwagger -v
+	if os.Getenv("RUN_GENCODE_TESTS") == "" {
+		t.Skip("swagger 生成测试默认跳过；如需执行请设置 RUN_GENCODE_TESTS=1")
+	}
+
 	s := NewSwaGen(SwaggerInfo{
 		Host:        "/",
 		Title:       "api docs --2023",

@@ -3,10 +3,17 @@ package script
 import (
 	"ginp-api/cmd/gencode/desc"
 	"ginp-api/internal/gen"
+	"os"
 	"testing"
 )
 
 func TestBatchGenCrud(t *testing.T) {
+	// 该测试会真实生成代码并写入仓库，默认跳过，避免 go test ./... 污染工作区
+	// 需要执行时：RUN_GENCODE_TESTS=1 go test ./cmd/gencode/scripts/ -run TestBatchGenCrud -v
+	if os.Getenv("RUN_GENCODE_TESTS") == "" {
+		t.Skip("代码生成测试默认跳过；如需执行请设置 RUN_GENCODE_TESTS=1")
+	}
+
 	// 初始化工作目录
 	desc.GetPwd()
 
